@@ -23,3 +23,5 @@ large.csv
 *.njsproj
 *.sln
 *.sw?
+
+.vercel

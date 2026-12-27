@@ -4,6 +4,8 @@ CSV 파일을 올리면 표, 통계, GPT 요약, 차트를 한 페이지에서 �
 엑셀 데이터는 있지만 피벗 테이블이나 통계 함수가 익숙하지 않은 사람을 위한 앱이에요.
 사용 흐름은 업로드, 테이블, 요약, 차트 순서예요.
 
+배포 주소: [https://vibe-1219-my-data-insight.vercel.app/](https://vibe-1219-my-data-insight.vercel.app/)
+
 ## 사용 방법
 
 1. 시작 화면에서 CSV 파일을 끌어다 놓거나 `파일 선택`으로 올려요. 파일이 없으면 `예제 데이터로 보기`를 눌러도 돼요.
@@ -31,14 +33,14 @@ MyDataInsight 제목 아래에는 `현재 분석 중인 데이터`의 파일 이
 - 한 페이지에는 10개 행을 보여 줘요. `이전` 버튼 옆에는 현재 보이는 행의 범위를 전체 행 수와 함께 `1~10 / 36행`처럼 표시하고, 현재 페이지와 전체 페이지 수도 `1 / 4 페이지`처럼 표시해요.
 - 열 머리글에는 빈 값이 있으면 `빈 값` 개수를, 선택한 열 종류로 읽을 수 없는 값이 있으면 `형식 오류` 개수를 표시해요. 빈 값과 형식 오류인 칸은 숫자 계산에서 빠져요. 빈 칸과 `NA`, `N/A`, `null`, `-`는 빈 값으로 세요.
 - 표 위에 `표시할 열` 체크박스가 있어요. 체크를 해제하면 그 열은 테이블에서 숨겨지고 GPT에 보낼 열에서도 빠져요. `GPT에 보낼 내용 보기` 안의 `보낼 열` 체크박스는 같은 선택 상태를 보여 주기만 하고, 여기서는 선택을 바꿀 수 없어요.
-- 이름, 전화, 이메일처럼 개인정보로 보이는 열은 GPT로 보낼 때 기본으로 빼요. 핵심 지표 열은 뺄 수 없어서 `표시할 열`에서도 체크를 해제할 수 없어요.
+- 이름, 전화, 이메일처럼 개인정보로 보이는 열은 기본으로 빼서, 처음에는 테이블에서도 숨겨지고 GPT에도 보내지 않아요. 핵심 지표 열은 뺄 수 없어서 `표시할 열`에서도 체크를 해제할 수 없어요.
 
 ### 통계와 요약
 
 - 화면에 나오는 수치는 모두 앱이 계산해요. GPT는 해석만 해요.
 - 앱이 핵심 지표 열과 합계/평균을 추천하고, 사용자가 바꿀 수 있어요.
 - 숫자 열이 없으면 행 수로 분석해요.
-- 합계, 평균, 중앙값과 함께 평균, 중앙값, 최솟값, 최댓값, 이상치, 상관관계를 볼 수 있어요.
+- 핵심 지표의 합계, 평균, 중앙값을 카드로 보여 줘요. `전체 통계 보기`를 누르면 숫자 열마다 평균, 중앙값, 최솟값, 최댓값, 이상치 개수와 열 사이의 상관관계를 볼 수 있어요.
 - `요약 복사`로 요약 결과를 마크다운으로 복사할 수 있어요. 이 버튼은 데이터 소개, 인사이트, 주의할 점 아래, 즉 요약 내용 아래에 있어요. 복사하면 `복사했어요`가 표시돼요.
 
 ### GPT 요약
@@ -60,6 +62,9 @@ MyDataInsight 제목 아래에는 `현재 분석 중인 데이터`의 파일 이
 - 차트 종류, x 열, y 열, 계산 방식, 숫자 축 척도(선형/로그)를 편집할 수 있고 원래대로 되돌릴 수 있어요. 버블 차트는 크기 열도 고를 수 있어요.
 - `차트 저장`으로 PNG 파일을 받을 수 있어요.
 - 일부 기간만 있는 달은 추이 차트 아래에 안내를 붙여요.
+
+### 데이터 질문하기
+
 - 파일을 열거나 열 종류, 핵심 지표를 바꾸면 GPT가 추천 질문 6개를 미리 만들고, `데이터 질문하기`에서 카드 형태의 그리드로 보여 줘요.
 - `데이터 질문하기`에서 질문을 입력하고 `질문하기`를 누르거나 추천 질문을 누르면 답변을 받을 수 있어요. 답변의 근거 수치는 앱이 계산한 통계로 표시해요. `답변을 만들고 있어요.` 옆에는 돌아가는 로딩 아이콘이 있어요.
 - 질문할 때도 GPT에는 질문과 열 이름, 열마다 예시 값 3개, 앱이 계산한 통계만 보내요.
@@ -82,11 +87,12 @@ MyDataInsight 제목 아래에는 `현재 분석 중인 데이터`의 파일 이
 - `api/analyze.ts`: GPT 요약, 추천 차트, 추천 질문을 요청하는 서버 함수
 - `api/ask.ts`: 데이터 질문의 답변을 요청하는 서버 함수
 - `src/App.tsx`: 상태 관리, 영역 배치
-- `src/components/`: UploadArea, DataTable, SummaryPanel, ChartPanel, QuestionPanel, SavedWorks
+- `src/components/`: UploadArea, DataTable, SummaryPanel, ChartPanel, ChartCanvas, QuestionPanel, SavedWorks
 - `src/core/`: 파싱, 통계, 차트 데이터, GPT 결과 검증, 브라우저 저장소. React 없이 작성했어요.
 - `src/assets/sample.csv`: 예제 데이터
 - `scripts/make-large-csv.mjs`: 큰 파일 시험용 `large.csv` 생성
-- `tests/`: 파싱, 통계, 차트, GPT 검증, 서버 함수 테스트
+- `tests/`: 파싱, 통계, 차트, GPT 검증, 서버 함수, 브라우저 저장소 테스트
+- `vite.config.ts`: Vite 설정. `npm run dev`에서는 `api` 폴더의 서버 함수를 함께 실행해요.
 
 ## 기술
 
@@ -118,10 +124,33 @@ npm run lint
 - `OPENAI_API_KEY`: OpenAI API 키
 - `OPENAI_MODEL`: 사용할 모델 이름. 비워 두면 서버 기본값을 써요.
 
-`.env.example`에 같은 이름이 값 없이 적혀 있어요.
+`.env.example`에 같은 이름이 값 없이 적혀 있어요. `.env.local`은 `.gitignore`로 제외되어 GitHub에 올라가지 않아요.
 
-## Vercel 배포 방법
+## Vercel 배포
 
-1. 저장소를 Vercel에 연결해요.
-2. 환경 변수에 `OPENAI_API_KEY`, 필요하면 `OPENAI_MODEL`을 넣어요.
-3. 배포하면 `api/analyze.ts`와 `api/ask.ts`가 서버 함수로 실행되고, 화면은 Vite로 빌드돼요.
+이 웹앱은 Vercel에 배포되어 있어요.
+
+- 운영 주소: [https://vibe-1219-my-data-insight.vercel.app/](https://vibe-1219-my-data-insight.vercel.app/)
+- GitHub 저장소: [camp365/vibe-1219-my-data-insight](https://github.com/camp365/vibe-1219-my-data-insight)
+- Vercel 프로젝트: `edu-a4f8/vibe-1219-my-data-insight`
+- 운영 브랜치: `main`
+- 빌드 설정: Framework Preset은 Vite, Build Command는 `npm run build`, Output Directory는 `dist`예요.
+- 배포하면 `api/analyze.ts`와 `api/ask.ts`가 서버 함수로 실행되고, 화면은 Vite로 빌드돼요.
+
+### 환경 변수 설정
+
+1. Vercel 프로젝트의 Settings > Environment Variables에서 `OPENAI_API_KEY`를 넣고, 필요하면 `OPENAI_MODEL`도 넣어요.
+2. 저장한 뒤 Deployments에서 최신 배포를 Redeploy해요. 환경 변수는 이후에 만들어지는 배포부터 적용돼요.
+3. 운영 주소에서 `예제 데이터로 보기`를 눌러 GPT 요약이 나오는지 확인해요.
+
+### 자동 배포
+
+GitHub의 `main` 브랜치에 새 커밋을 푸시하면 Vercel이 운영 배포를 자동으로 만들어요.
+
+1. 프로젝트 파일을 수정해요.
+2. `git add`와 `git commit`으로 변경 내용을 커밋해요.
+3. `git push origin main`으로 GitHub의 `main` 브랜치에 올려요.
+4. GitHub가 Vercel에 새 커밋을 알리면 Vercel이 그 커밋을 가져와 빌드해요.
+5. 빌드가 성공하면 새 배포가 운영 주소에 반영돼요. 빌드가 실패하면 이전 운영 배포가 그대로 남아요.
+
+`main`이 아닌 다른 브랜치에 푸시하면 미리보기 배포가 만들어져요. 로컬의 Vercel 연결 정보인 `.vercel` 폴더는 `.gitignore`로 제외해요.
